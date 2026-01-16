@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      background-image:url("image/backg.jpg");
+      background-size: cover;;
+
+
+
+    }
+
+    .container {
+      width: 80%;
+      margin: 50px auto;
+      background-color: white;
+      padding: 20px;
+      background: linear-gradient(to right, rgba(255, 126, 95, 0.6), rgba(254, 180, 123, 0.6));
+      color:white;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .ticket {
+      border: 2px solid #333;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .ticket-details {
+      font-size: 18px;
+    }
+
+    .ticket-details p {
+      margin: 10px 0;
+    }
+
+    .proceed-btn {
+      background-color: blue;
+      color: white;
+      border: none;
+      padding: 15px;
+      width: 40%;
+      border-radius:15px;
+      cursor: pointer;
+    }
+
+    .proceed-btn:hover {
+      background-color: blue;
+    }
+    .back-btn{
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 30%;
+    cursor: pointer;
+    border-radius:15px;
+
+
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Your Ticket</h2>
+    <div class="ticket">
+      <div class="ticket-details">
+        <p><strong>Location:</strong> <span id="ticket-location"></span></p>
+        <p><strong>Date:</strong> <span id="ticket-date"></span></p>
+        <p><strong>Time:</strong> <span id="ticket-time"></span></p>
+        <p><strong>Seats:</strong> <span id="ticket-seats"></span></p>
+        <p><strong>Total Price:</strong> <span id="ticket-price"></span></p>
+      </div>
+    </div>
+
+    <button class="proceed-btn">Confirm Booking</button>
+    <button class="proceed-btn" onclick="window.location.href='index.php';">Back to Homepage</button>
+
+  
+    
+
+  </div>
+
+  <script>
+    // Retrieve data from localStorage
+    let selectedLocation = localStorage.getItem('selectedLocation');
+    let selectedDate = localStorage.getItem('selectedDate');
+    let selectedTime = localStorage.getItem('selectedTime');
+    let selectedSeats = JSON.parse(localStorage.getItem('selectedSeats'));
+    let totalPayment = localStorage.getItem('totalPayment');
+
+    // Check if data is retrieved correctly
+    console.log("Location:", selectedLocation);
+    console.log("Date:", selectedDate);
+    console.log("Time:", selectedTime);
+    console.log("Seats:", selectedSeats);
+    console.log("Total Payment:", totalPayment);
+
+    // Display the ticket details
+    document.getElementById('ticket-location').textContent = selectedLocation || 'N/A';
+    document.getElementById('ticket-date').textContent = selectedDate || 'N/A';
+    document.getElementById('ticket-time').textContent = selectedTime || 'N/A';
+    document.getElementById('ticket-seats').textContent = selectedSeats ? selectedSeats.join(', ') : 'None';
+    document.getElementById('ticket-price').textContent = 'Rs ' + (totalPayment || '0') + '.00';
+
+    // Confirm Booking button (optional action)
+    document.querySelector('.proceed-btn').addEventListener('click', () => {
+      alert('Booking confirmed!');
+      localStorage.clear();
+    });
+  </script>
+
+</body>
+</html>

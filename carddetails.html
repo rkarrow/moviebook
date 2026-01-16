@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Details</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url("image/backg.jpg");
+            background-size: cover;
+        }
+        .card-container {
+            background: linear-gradient(to right, rgba(255, 126, 95, 0.6), rgba(254, 180, 123, 0.6));
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            position: relative;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .card-header h2 {
+            font-size: 22px;
+        }
+        .close-btn {
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #555;
+        }
+        /* Styles for Payment Success page */
+        .success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .success-container.active {
+            display: flex;
+        }
+        .success-message {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .success-image {
+            width: 100px;
+            height: 100px;
+            background-color: #ccc;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .success-button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 200px;
+            background-color: blue;
+        }
+        .view-ticket-btn {
+            background-color: blue;
+            color: white;
+        }
+        .homepage-btn {
+            background-color: white;
+            border: 1px solid blue;
+            color: orange;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <div class="card-header">
+        <h2>Credit Card Details</h2>
+        <span class="close-btn" onclick="closeForm()">X</span>
+    </div>
+
+    <form id="credit-card-form" method="POST" onsubmit="return validateForm()">
+        <div class="input-group">
+            <label for="card-holder-name">Card Holder Name</label>
+            <input type="text" name="card-holder-name" required>
+        </div>
+
+        <div class="input-group">
+            <label for="card-number">Card Number</label>
+            <input type="text" name="card-number" maxlength="16" required>
+        </div>
+
+        <div class="input-group">
+            <label for="expiry-date">Expiry Date (MM/YY)</label>
+            <input type="text" name="expiry-date" placeholder="MM/YY" required>
+        </div>
+
+        <div class="input-group">
+            <label for="security-code">Security Code</label>
+            <input type="text" name="security-code" maxlength="3" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Pay Now</button>
+    </form>
+</div>
+
+<div class="success-container" id="success-container">
+    <div class="success-message">Payment Success</div>
+    <div class="success-image">
+        <img src="image/correct-98.png" alt="Success Image" style="width:100px; height:100px;">
+    </div>
+    <button class="success-button view-ticket-btn" onclick="window.location.href='previewticket.html'">View Ticket</button>
+
+    <button class="success-button homepage-btn" onclick="window.location.href='index.php'">Back to Homepage</button>
+</div>
+
+<script>
+    function closeForm() {
+        alert('Close button clicked! You can add more functionality here.');
+    }
+
+    function validateForm() {
+        const cardNumber = document.querySelector('input[name="card-number"]').value;
+        const expiryDate = document.querySelector('input[name="expiry-date"]').value;
+        const securityCode = document.querySelector('input[name="security-code"]').value;
+
+        if (cardNumber.length < 16 || !/^\d+$/.test(cardNumber)) {
+            alert('Please enter a valid 16-digit card number.');
+            return false;
+        }
+
+        const expiryParts = expiryDate.split('/');
+        if (expiryParts.length !== 2 || 
+            expiryParts[0].length !== 2 || 
+            expiryParts[1].length !== 2 || 
+            isNaN(expiryParts[0]) || 
+            isNaN(expiryParts[1])) {
+            alert('Please enter a valid expiry date in MM/YY format.');
+            return false;
+        }
+
+        if (securityCode.length < 3 || !/^\d+$/.test(securityCode)) {
+            alert('Please enter a valid 3-digit security code.');
+            return false;
+        }
+
+        // Show success message
+        document.querySelector('.card-container').style.display = 'none'; // Hide the form
+        document.getElementById('success-container').classList.add('active'); // Show success message
+
+        return false; // Prevent form submission
+    }
+</script>
+
+</body>
+</html>
